@@ -1,0 +1,53 @@
+@font-face{font-family:Manrope;src:url(manrope-latin-wght-normal-DHIcAJRg.woff2)}
+body.plus,.uv{--paper:#100e29;--surface:#1c193b;--edge:#49416c;--bright:#faf9ff;--soft:#ccc9e5;--mint:#74ede7;--lilac:#c4acff;font:500 16px/1.65 Manrope,system-ui,sans-serif;color:var(--bright)}
+.light body.plus,.light .uv{--paper:#f5f6fd;--surface:white;--edge:#c0c3db;--bright:#161733;--soft:#424660;--mint:#006466;--lilac:#5535ae}
+.plus *,.uv *{box-sizing:border-box}
+body.plus{margin:0;background:radial-gradient(ellipse at 92% 0%,#7b49ff33,transparent 54%),var(--paper);min-height:100vh;padding-bottom:120px}
+.plus :is(a,button,input,textarea,select),.uv :is(a,button,input,textarea){font:inherit;color:inherit;text-decoration:none}
+.plus :is(button,.action,input,textarea,select),.uv :is(button,a,input){display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:1px solid var(--edge);background:var(--surface);border-radius:14px;cursor:pointer;font-weight:700;font-size:14px}
+.plus :is(button,a):hover,.uv :is(button,a):hover,.plus [aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+.plus :is(input,textarea),.uv input{display:block;width:100%;cursor:text;margin:10px 0 18px;font-size:16px;font-weight:500}
+.plus header,.plus main{width:min(1140px,91%);margin:auto}
+.plus header,.lineup{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.plus header{padding:24px 0;border-bottom:1px solid var(--edge)}
+.plus header a:first-child{margin-right:auto;font-weight:800;font-size:19px;display:flex;align-items:center;gap:14px}
+.plus h1{font-size:clamp(35px,6vw,76px);letter-spacing:-.05em;line-height:1.14;margin:12px 0 32px;max-width:940px}
+.plus h2{line-height:1.32;letter-spacing:-.025em;margin:10px 0}
+.plus p{color:var(--soft);max-width:72ch}
+.plus small,.uv small{color:var(--mint);font-weight:800;letter-spacing:.07em}
+.plus main{padding-top:54px;animation:uvEnter .35s ease}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:20px;margin:24px 0}
+.tile{background:linear-gradient(145deg,#9372ff0d,transparent),var(--surface);border:1px solid var(--edge);border-radius:22px;padding:26px;overflow:hidden;transition:transform .24s,border-color .24s}
+a.tile:hover{transform:translateY(-4px)}
+.tile img{width:100%;height:206px;object-fit:contain;border-radius:12px;background:#12122d;margin-bottom:12px}
+.plus .primary,.uv .primary{background:#6541cf;color:white;border-color:#a28af7}
+.plus details{margin-bottom:14px}
+.plus summary{cursor:pointer;font-size:1.2rem;font-weight:800}
+.plus .reading{max-width:800px;font-size:18px}
+.plus iframe{width:100%;height:76vh;border:0;margin-top:20px}
+.uv.dock{position:fixed;bottom:14px;right:3%;z-index:40;display:flex;gap:5px;padding:6px;background:var(--paper);border:1px solid var(--edge);box-shadow:0 10px 30px #09052440;border-radius:22px}
+.uv.dock button{padding:9px 14px}
+dialog.uv{background:var(--paper);border:1px solid var(--edge);padding:25px;border-radius:24px;position:fixed;inset:0;margin:auto;width:min(620px,94vw);max-height:82dvh;overflow:auto;box-sizing:border-box}
+dialog.uv::backdrop{background:#080720bb;backdrop-filter:blur(6px)}
+.uv .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.uv .options a{justify-content:flex-start;text-align:left}
+.uv h2{font-size:24px;margin:0;color:var(--bright)}
+.uv p{color:var(--soft);margin:14px 0}
+.uv img{width:100%;max-height:54vh;object-fit:contain}
+#readbar{position:fixed;inset:0 auto auto 0;height:3px;background:linear-gradient(90deg,#fb81cd,#9d7aff,#29f9ea);z-index:100;pointer-events:none}
+#nodes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.plus #nodes{height:420px;z-index:-1}
+.plus .bargraph{height:6px;background:var(--mint);animation:grow .7s ease;transform-origin:left;border-radius:6px;margin:8px 0 22px}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes uvEnter{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:600px){.plus header{gap:6px}.plus header a:first-child{width:100%}.plus main{padding-top:30px}.uv.dock{bottom:9px}.tile{padding:20px}.uv .options a{padding:9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.plus *{animation:none!important;transition:none!important}}
+@view-transition{navigation:auto}
+body:has(.uv.dock){padding-bottom:90px}
+body.plus:has(.uv.dock){padding-bottom:120px}
+.uv.dock{max-width:96vw}
+#nodes{max-width:100vw}
+body:not(.plus) #nodes{z-index:1;opacity:.25}
+.uv button,.uv a{line-height:1.5}
+.uv .options a{overflow-wrap:anywhere}
+@media(max-width:390px){.uv.dock button{padding:8px;font-size:13px}}
